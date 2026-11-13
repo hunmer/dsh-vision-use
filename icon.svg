@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Vision Reader">
+  <defs>
+    <linearGradient id="vd-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#122b3f"/>
+    </linearGradient>
+    <linearGradient id="vd-iris" x1="20" y1="22" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#vd-bg)"/>
+  <path d="M9.5 32c5.6-9.2 13-13.8 22.5-13.8S48.9 22.8 54.5 32C48.9 41.2 41.5 45.8 32 45.8S14.6 41.2 9.5 32Z"
+        fill="none" stroke="#5eead4" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="7.6" fill="url(#vd-iris)"/>
+  <circle cx="34.9" cy="29.1" r="2.2" fill="#e6fbff" opacity="0.92"/>
+  <path d="M46.5 46v7M43 49.5h7" stroke="#f472b6" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M13.5 20.5h4.2M13.5 20.5v4.2" stroke="#5eead4" stroke-width="1.8" stroke-linecap="round" opacity="0.5"/>
+</svg>

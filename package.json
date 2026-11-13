@@ -1,0 +1,48 @@
+{
+  "name": "dsh-vision-use",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "让不支持视觉能力的模型通过只读视觉子会话读图：支持图片路径与 base64，优先同服务商视觉模型。",
+  "icon": "./icon.svg",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "vision",
+    "image",
+    "multimodal",
+    "subagent",
+    "base64"
+  ],
+  "author": "hunmer",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hunmer/dsh-vision-use.git"
+  },
+  "homepage": "https://github.com/hunmer/dsh-vision-use#readme",
+  "bugs": {
+    "url": "https://github.com/hunmer/dsh-vision-use/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json",
+    "./agent-preset": "./agent-preset.js"
+  },
+  "files": [
+    "index.js",
+    "agent-preset.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

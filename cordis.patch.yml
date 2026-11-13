@@ -1,0 +1,6 @@
+# dsh-vision-use：让文本模型借助只读视觉子会话读图。
+- insert:
+    - id: dsh-vision-use
+      name: 'dsh-vision-use'
+      config:
+        timeoutMs: 180000

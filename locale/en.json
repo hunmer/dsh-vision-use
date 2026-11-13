@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Vision Reader",
+    "description": "Let text-only models inspect images through a read-only vision subagent. Accepts a file path or base64, prefers a vision model from the same provider, and returns the description as tool output."
+  }
+}
