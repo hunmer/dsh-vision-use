@@ -475,14 +475,22 @@ async function runVisionSubagent(ctx, config, exec, route, instruction, attachme
     throw new VisionToolError('subagents 服务不可用，无法启动视觉子会话；请确认 @deepseek-ai/dsh-subagent 已启用。')
   }
   await assertPresetAvailable(ctx, config)
-  const providers = typeof subagents.list === 'function' ? subagents.list() : []
-  const providerName = providers.includes(config.subagentProvider)
-    ? config.subagentProvider
-    : providers.includes('spawn')
-      ? 'spawn'
-      : providers[0]
+  // DSH 0.2.2 起 SubagentRuntime 不再公开 list()，只提供 getProvider(name)。
+  // 因此按配置名 → spawn 的顺序探测；fork provider 不支持 agentPreset，
+  // 会把只读视觉预设退化成继承父上下文，所以不作为回退目标。
+  const candidates = [config.subagentProvider, 'spawn']
+  let providerName
+  if (typeof subagents.getProvider === 'function') {
+    providerName = candidates.find((name) => subagents.getProvider(name) !== undefined)
+  } else {
+    const providers = typeof subagents.list === 'function' ? subagents.list() : []
+    providerName = candidates.find((name) => providers.includes(name)) ?? providers[0]
+  }
   if (providerName === undefined) {
-    throw new Error('没有已注册的 subagent provider，无法启动视觉子会话。')
+    throw new VisionToolError(
+      `没有已注册的只读视觉 subagent provider（尝试：${candidates.join('、')}）。` +
+        '请确认 @deepseek-ai/dsh-subagent-spawn-in-process 已启用，或用插件配置 subagentProvider 指定。',
+    )
   }
 
   const controller = new AbortController()
@@ -497,18 +505,20 @@ async function runVisionSubagent(ctx, config, exec, route, instruction, attachme
 
   let activation
   try {
+    // DSH 0.2.2 的 SubagentRuntime.startActivation(spec) 读取的是扁平 spec：
+    // spec.provider / spec.parent / spec.prompt / spec.agentPreset / spec.agentOptions
+    // 直接位于顶层（dsh-subagent/lib/index.js startActivation 里访问 spec.parent.id）。
+    // 早期实现误把这几项包在 request 对象里，会导致 "Cannot read properties of undefined (reading 'id')"。
     activation = await subagents.startActivation({
       provider: providerName,
       label: 'vision-reader',
-      request: {
-        prompt: [
-          { type: 'text', text: instruction },
-          { type: 'image', attachment },
-        ],
-        parent: exec.agent,
-        agentPreset: config.agentPreset,
-        agentOptions: { provider: route.provider, model: route.model },
-      },
+      prompt: [
+        { type: 'text', text: instruction },
+        { type: 'image', attachment },
+      ],
+      parent: exec.agent,
+      agentPreset: config.agentPreset,
+      agentOptions: { provider: route.provider, model: route.model },
       signal: controller.signal,
       delivery: 'caller',
     })
